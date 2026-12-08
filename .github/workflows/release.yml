@@ -157,6 +157,7 @@ jobs:
           RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
           SKIP_TESTS: "1"
         run: |
+          echo "Building release ${{ github.event.inputs.tag }}"
           bash ./build.sh "${{ matrix.platform }}" --with-artifacts
 
       - name: Upload Release Bundle

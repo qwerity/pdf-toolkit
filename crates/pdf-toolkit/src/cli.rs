@@ -616,7 +616,6 @@ fn parse_reference_arg(value: &str) -> std::result::Result<Reference, String> {
 fn parse_page_number(raw: &str) -> Result<usize, String> {
     raw.parse::<usize>()
         .ok()
-        .filter(|n| *n >= 1)
         .ok_or_else(|| format!("'{raw}' is not a one-based page number"))
 }
 

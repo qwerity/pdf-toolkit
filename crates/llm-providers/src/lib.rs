@@ -303,14 +303,9 @@ impl Client {
                 anyhow!("model '{model_spec}' needs {variable} in the environment (or .env)")
             })?;
 
-        if std::env::var_os("PDF_TOOLKIT_DEBUG").is_some() {
-            eprintln!("llm: {model_spec} via {variable}={api_key}");
-        }
-
         // Statuses are read manually so a provider's error body reaches the
         // failure message instead of being dropped with the response.
         let config = ureq::Agent::config_builder()
-            .timeout_global(Some(REQUEST_TIMEOUT))
             .http_status_as_error(false)
             .build();
         Ok(Self {
